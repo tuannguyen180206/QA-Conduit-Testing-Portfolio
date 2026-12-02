@@ -1,0 +1,157 @@
+"Issue Type","Summary","Description","Priority","Environment","Labels"
+"Bug","[Auth][SignUp] User can register with a 7-character password (no minimum length validation)","Test Case ID: TC_AUTH_006
+Module: Module 1 - Authentication & Profile
+Severity: Medium
+
+Pre-conditions:
+- User is not logged in and is on the /register page.
+
+Steps to Reproduce:
+1. Navigate to https://realworld.app.is/register.
+2. Enter a valid unique Username and Email.
+3. Enter a 7-character Password: ""1234567"".
+4. Click ""Sign up"".
+
+Expected Result:
+System rejects registration and displays validation error: ""password is too short (minimum is 8 characters)"".
+
+Actual Result:
+Registration succeeds with a 7-character password without any password-length validation error.","High","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-1-Auth"
+"Bug","[Auth][Settings] Invalid plain text accepted in Avatar URL field, causing broken image on Profile","Test Case ID: TC_AUTH_014
+Module: Module 1 - Authentication & Profile
+Severity: Medium
+
+Pre-conditions:
+- User is logged in and on the /settings page.
+
+Steps to Reproduce:
+1. Navigate to https://realworld.app.is/settings.
+2. Enter plain text (non-URL), e.g., ""not-a-link"" or ""hello"", into the ""URL of profile picture"" field.
+3. Click ""Update Settings"".
+4. Observe the Profile page.
+
+Expected Result:
+System validates the URL format and displays an invalid URL error (preventing saving non-URL text).
+
+Actual Result:
+Plain text (""hello"") is accepted without URL validation; Profile page renders a broken image icon with alt text ""author avatar"".","Medium","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-1-Auth"
+"Bug","[Auth][Settings] User can change password to a 7-character password without minimum length check","Test Case ID: TC_AUTH_017
+Module: Module 1 - Authentication & Profile
+Severity: Medium
+
+Pre-conditions:
+- User is logged in and on the /settings page.
+
+Steps to Reproduce:
+1. Navigate to https://realworld.app.is/settings.
+2. Enter a 7-character password (""1234567"") in the ""New Password"" field.
+3. Click ""Update Settings"".
+
+Expected Result:
+System rejects the update and displays validation error: ""password is too short"".
+
+Actual Result:
+Settings update succeeds with the 7-character password without validation error.","High","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-1-Auth"
+"Bug","[Article][Create] System accepts whitespace-only Article Title without trimming","Test Case ID: TC_ART_007
+Module: Module 2 - Article Lifecycle & Feed
+Severity: Medium
+
+Pre-conditions:
+- User is logged in and on the /editor page.
+
+Steps to Reproduce:
+1. Navigate to https://realworld.app.is/editor.
+2. Enter 5 spaces (""     "") in the Article Title field.
+3. Enter valid About and Body content.
+4. Click ""Publish Article"".
+
+Expected Result:
+System trims leading/trailing spaces and displays validation error: ""title can't be blank"".
+
+Actual Result:
+System accepts the whitespace-only title and publishes the article.","Medium","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-2-Article"
+"Bug","[Article][Read] Long URL without spaces in Article Body overflows container and breaks horizontal layout","Test Case ID: TC_ART_026
+Module: Module 2 - Article Lifecycle & Feed
+Severity: Medium
+
+Pre-conditions:
+- An article containing a very long unbroken URL in the Body has been published.
+
+Steps to Reproduce:
+1. Open the article detail page containing a long URL without spaces in its body.
+2. Observe the page layout and horizontal scrollbar.
+
+Expected Result:
+Long URL wraps gracefully inside the article container (e.g., overflow-wrap: break-word) without overflowing.
+
+Actual Result:
+Text overflows the article container, causing horizontal scroll and layout breakage.","Low","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-2-Article"
+"Bug","[Interaction][Favorite] Guest clicking Favorite icon on Global Feed embeds full /login HTML inline instead of redirecting","Test Case ID: TC_INT_008
+Module: Module 3 - Interaction & Security
+Severity: High
+
+Pre-conditions:
+- User is NOT logged in (Guest) and is viewing Global Feed at https://realworld.app.is/.
+
+Steps to Reproduce:
+1. Open https://realworld.app.is/ while logged out.
+2. Click the Heart (Favorite) button on any article preview card in Global Feed.
+
+Expected Result:
+Browser navigates/redirects cleanly to the /login (or /register) page.
+
+Actual Result:
+Browser URL remains https://realworld.app.is/. Fixi sends GET /login (HTTP 200) and swaps the entire /login HTML document (including navbar, Sign in form, and footer) inline into the Heart button slot inside the article card, severely breaking the page layout and occluding the Sign in button behind the embedded footer.","High","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-3-Interaction"
+"Bug","[Interaction][Comment] Whitespace-only comment is accepted (HTTP 200) and persisted as a blank comment card","Test Case ID: TC_INT_018
+Module: Module 3 - Interaction & Security
+Severity: Medium
+
+Pre-conditions:
+- User is logged in and viewing an article detail page.
+
+Steps to Reproduce:
+1. Open any article detail page while logged in.
+2. Enter only spaces (e.g., ""     "") in the comment textarea.
+3. Click ""Post Comment"".
+4. Reload the page (F5).
+
+Expected Result:
+System trims whitespace, prevents posting an empty comment, and shows validation error (same as empty submit: HTTP 400 ""Comment body is required"") or disables the Post button.
+
+Actual Result:
+POST /article/{slug}/comments returns HTTP 200 and creates a blank comment card (<p class=""card-text"">     </p>) that persists after page reload.","Medium","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-3-Interaction"
+"Bug","[Feed][Your Feed] Your Feed tab is visible to Guest users and clicking it embeds /login HTML inline into the DOM","Test Case ID: TC_FED_006
+Module: Module 4 - Feed & Pagination
+Severity: Medium
+
+Pre-conditions:
+- User is NOT logged in (Guest).
+
+Steps to Reproduce:
+1. Open https://realworld.app.is/ while logged out.
+2. Observe the feed navigation tabs.
+3. Click on the ""Your Feed"" tab.
+
+Expected Result:
+""Your Feed"" tab is hidden for unauthenticated guests (only ""Global Feed"" tab should be visible).
+
+Actual Result:
+""Your Feed"" tab is still rendered with class=""nav-link disabled"" and href=""/login"". Clicking it triggers a Fixi swap that embeds the /login page HTML inline into the DOM while the browser URL remains https://realworld.app.is/.","Medium","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-4-Feed"
+"Bug","[Feed][Your Feed] Unfollowed author articles remain visible in Your Feed for 5 seconds due to stale Cache-Control header","Test Case ID: TC_FED_010
+Module: Module 4 - Feed & Pagination
+Severity: Low
+
+Pre-conditions:
+- User A is logged in and follows User B (who has published Article X).
+- User A has recently viewed ""Your Feed"" showing Article X.
+
+Steps to Reproduce:
+1. Navigate to User B's profile page.
+2. Click ""Unfollow"".
+3. Immediately return to Home and open the ""Your Feed"" tab (within 5 seconds).
+
+Expected Result:
+Article X from the unfollowed author is immediately removed from ""Your Feed"".
+
+Actual Result:
+Article X remains displayed in ""Your Feed"" because GET /?feed=your is served with ""Cache-Control: private, max-age=5"". The article is only removed after waiting more than 5 seconds and reloading the page.","Low","Windows, Google Chrome (Latest), 1920x1080, https://realworld.app.is/","Module-4-Feed"
