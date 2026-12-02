@@ -1,75 +1,75 @@
-# KẾ HOẠCH KIỂM THỬ (TEST PLAN)
-**Dự án:** Realworld Conduit (Mạng xã hội bài viết)
-**Giai đoạn:** Manual Testing 
-**Người lập:** Nguyễn Anh Tuấn
-**Vai trò:** QA/QC Engineer
+# TEST PLAN
+**Project:** RealWorld (Conduit) — Blogging Web Application  
+**Phase:** Manual Testing  
+**Author:** Nguyen Anh Tuan  
+**Role:** QA/QC Engineer  
 
 ---
 
-## 1. Giới thiệu tổng quan (Overview)
-Tài liệu này xác định chiến lược, phạm vi, môi trường và các tiêu chí kiểm thử thủ công cho hệ thống Realworld Conduit. Mục tiêu là đảm bảo chất lượng cho các luồng tính năng cốt lõi trước khi sản phẩm được phát hành.
+## 1. Overview
+This document defines the manual testing strategy, scope, test environment, risks, and exit criteria for the **RealWorld (Conduit)** web application. The objective is to ensure the quality, reliability, and usability of core user workflows prior to release.
 
-## 2. Phạm vi kiểm thử (Test Scope)
+## 2. Test Scope
 
-### 2.1. In-Scope (Các tính năng được kiểm thử)
-Quá trình kiểm thử sẽ tập trung vào 4 cụm tính năng chính của hệ thống:
+### 2.1. In-Scope
+Testing focuses on the 4 core functional modules of the system:
 1. **Authentication & Profile:**
-   - Đăng ký tài khoản mới.
-   - Đăng nhập/Đăng xuất.
-   - Cập nhật thông tin cá nhân (Settings).
+   - User registration (Sign Up).
+   - User login and logout (Sign In / Sign Out).
+   - Profile and account settings management (Settings).
 2. **Article Lifecycle (CRUD):**
-   - Tạo bài viết mới.
-   - Xem chi tiết bài viết.
-   - Chỉnh sửa bài viết.
-   - Xóa bài viết.
-3. **Tương tác (Interactions):**
-   - Thêm/Xóa bình luận trên bài viết.
-   - Follow/Unfollow người dùng khác.
-   - Favorite/Unfavorite bài viết.
-4. **Global Feed & Phân trang:**
-   - Hiển thị danh sách bài viết (Global Feed, Your Feed).
-   - Lọc bài viết theo Tag, Tác giả, Favorite.
-   - Phân trang danh sách bài viết.
+   - Create a new article.
+   - View article details.
+   - Edit an existing article.
+   - Delete an article.
+3. **User Interactions:**
+   - Add and delete comments on articles.
+   - Follow and unfollow other users.
+   - Favorite and unfavorite articles.
+4. **Global Feed & Pagination:**
+   - Display article lists (Global Feed, Your Feed).
+   - Filter articles by Tag, Author, and Favorited status.
+   - Paginate through article lists.
 
-### 2.2. Out-of-Scope (Các phần không kiểm thử trong giai đoạn này)
-- Kiểm thử hiệu năng (Performance, Load, Stress Testing).
-- Tích hợp CI/CD và Automation (Sẽ thực hiện ở Giai đoạn 4).
-- Khả năng tương thích trên các thiết bị di động (Mobile App).
-
----
-
-## 3. Chiến lược kiểm thử (Test Strategy)
-- **Phương pháp tiếp cận:** Kiểm thử hộp đen (Black-box Testing).
-- **Loại hình kiểm thử:** 
-  - *Functional Testing (Kiểm thử chức năng):* Đảm bảo các luồng người dùng hoạt động đúng theo yêu cầu.
-  - *UI/UX Testing:* Kiểm tra hiển thị giao diện, thông báo lỗi.
-  - *Security QA (Kiểm thử bảo mật cơ bản):* Chèn payload XSS vào các trường nhập liệu Markdown (như Body của bài viết) để kiểm tra khả năng lọc dữ liệu của hệ thống.
-- **Kỹ thuật thiết kế Test Case:** Phân vùng tương đương (ECP), Phân tích giá trị biên (BVA).
+### 2.2. Out-of-Scope
+- Performance testing (Load, Stress, and Endurance testing).
+- CI/CD integration and UI Automation (planned for Phase 4).
+- Mobile application compatibility testing.
 
 ---
 
-## 4. Môi trường kiểm thử (Test Environment)
-- **Thiết bị:** Laptop.
-- **Hệ điều hành:** Windows.
-- **Trình duyệt (Browsers):** 
-  - Google Chrome (Phiên bản mới nhất).
-  - Mozilla Firefox (Phiên bản mới nhất).
-- **Độ phân giải hiển thị:** 1920x1080 (Chuẩn Desktop).
+## 3. Test Strategy
+- **Testing Approach:** Black-box Testing.
+- **Testing Types:**
+  - *Functional Testing:* Verify that all core user workflows behave according to requirements.
+  - *UI/UX Testing:* Validate layout consistency, visual rendering, and error/validation messages.
+  - *Basic Security QA:* Inject XSS payloads into Markdown input fields (such as the article body) to verify input sanitization and output encoding.
+- **Test Design Techniques:** Equivalence Class Partitioning (ECP) and Boundary Value Analysis (BVA).
 
 ---
 
-## 5. Rủi ro và Biện pháp giảm thiểu (Risks & Mitigations)
-| Rủi ro (Risk) | Mức độ | Biện pháp giảm thiểu (Mitigation) |
+## 4. Test Environment
+- **Device:** Laptop.
+- **Operating System:** Windows.
+- **Browsers:**
+  - Google Chrome (Latest version).
+  - Mozilla Firefox (Latest version).
+- **Screen Resolution:** 1920x1080 (Standard Desktop).
+
+---
+
+## 5. Risks & Mitigations
+| Risk | Severity | Mitigation Plan |
 | :--- | :---: | :--- |
-| **Môi trường Test/API không ổn định** gây gián đoạn quá trình thực thi test. | High | Giao tiếp ngay lập tức với Dev/DevOps để kiểm tra server; chuyển sang viết test case hoặc chuẩn bị test data trong lúc chờ đợi. |
-| **Phát hiện bug Blocker/Critical** làm chặn toàn bộ luồng tạo bài viết hoặc đăng nhập. | High | Log bug với Priority cao nhất (Highest) và tag trực tiếp Developer phụ trách để hotfix ngay. |
-| **Thiếu dữ liệu test (Test Data)** cho các kịch bản phân trang (cần >50 bài viết). | Medium | Viết script API ngắn để tự động tạo trước 50 bài viết thay vì tạo tay, tiết kiệm thời gian. |
+| **Unstable Test/API Environment** interrupting test execution. | High | Immediately communicate with Dev/DevOps to check server status; switch to test case authoring or test data preparation while waiting. |
+| **Blocker/Critical Defects** blocking core login or article creation flows. | High | Log the defect with the highest priority (`Highest`) and tag the responsible developer directly for an immediate hotfix. |
+| **Insufficient Test Data** for pagination scenarios (requires >50 articles). | Medium | Use a lightweight API script to seed 50+ articles automatically instead of creating them manually, saving execution time. |
 
 ---
 
-## 6. Tiêu chí nghiệm thu (Exit Criteria)
-Quá trình kiểm thử thủ công được coi là hoàn tất khi thỏa mãn các điều kiện sau:
-- **100%** Test cases In-scope đã được thiết kế và review.
-- **100%** Test cases đã được thực thi trên môi trường test.
-- **0%** Bug ở mức độ `Blocker`, `Critical` hoặc `High` còn trạng thái Open.
-- Các bug `Medium` và `Low` đã được log đầy đủ lên Jira và có kế hoạch fix ở sprint sau.
+## 6. Exit Criteria
+The manual testing phase is considered complete when all of the following conditions are met:
+- **100%** of in-scope test cases have been designed and reviewed.
+- **100%** of planned test cases have been executed in the test environment.
+- **0%** `Blocker`, `Critical`, or `High` severity bugs remain in `Open` status.
+- All `Medium` and `Low` severity bugs are properly logged in Jira and scheduled for resolution in upcoming sprints.
